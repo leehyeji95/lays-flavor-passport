@@ -45,10 +45,16 @@ h2{font-size:1.17rem;margin:0 0 .3rem;line-height:1.25}
 .small{font-size:.82rem;color:#654e41}
 .code-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.65rem 0}
 .passcode{width:14ch;font:800 1.05rem ui-monospace,monospace;padding:.55rem;border:1px dashed #b47521;border-radius:6px;background:#fff1be;color:var(--ink)}
+.barcode{width:min(100%,240px);margin:.8rem 0;padding:8px;background:white;border:1px solid var(--line);border-radius:8px;text-align:center}
+.barcode canvas{display:block;width:100%;height:58px}
+.barcode figcaption{margin-top:4px;color:#654e41}
 button{font:inherit;cursor:pointer}
 .copy,.map-pin{border:1px solid #ac282b;border-radius:7px;padding:.45rem .65rem;color:#8e1721;background:#fff4da;font-weight:800}
-.map{position:relative;min-height:160px;background:repeating-linear-gradient(0deg,transparent 0 17px,#ddd6c35e 18px),#f6efd9;border:1px solid var(--line);border-radius:12px;margin:.8rem 0;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;text-align:center;padding:5px}
-.map:before{content:"";position:absolute;inset:calc(50% - 9px) 12% auto;height:18px;border-radius:99px;background:#e5c76f}
+.map{background:repeating-linear-gradient(0deg,transparent 0 17px,#ddd6c35e 18px),#f6efd9;border:1px solid var(--line);border-radius:12px;margin:.8rem 0;text-align:center}
+.map-zone{padding:10px 5px}
+.map-zone + .map-zone{border-top:1px dashed #a48449}
+.map-zone h3{font-size:.76rem;margin:0 0 6px}
+.map-stops{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center}
 .stop{isolation:isolate;min-width:0;display:grid;justify-items:center;gap:5px}
 .stop small{font-size:.7rem;font-weight:700}
 .map-pin{min-height:44px;padding:.35rem .47rem;font-size:.78rem;background:#fffdf4}
@@ -92,28 +98,42 @@ footer{padding-bottom:24px;color:#654e41;font-size:.78rem;text-align:center}
       <p>In the proposed campaign, this code would unlock one sample bag.</p>
       <div class="code-row"><input class="passcode" id="code" aria-label="Demo code" readonly value="DEMO-JFK-T4"><button type="button" class="copy" id="copy" hidden>Copy code</button></div>
       <p class="small" role="status" id="copy-status"></p>
+      <figure class="barcode" id="barcode" hidden>
+        <canvas width="480" height="116" aria-hidden="true"></canvas>
+        <figcaption>Demo Sample barcode</figcaption>
+      </figure>
       <p class="small"><strong>Demo only.</strong> This code cannot be redeemed at any store.</p>
     </div>
   </details>
   <details>
     <summary class="action"><span class="symbol" aria-hidden="true">◎</span> Find a Collection Point <span class="end" aria-hidden="true">⌄</span></summary>
     <div class="panel">
-      <h2>JFK Terminal 4 · After security</h2>
+      <h2>JFK Terminal 4</h2>
       <p class="small">Hudson stores are real. Sample pickup and the photo booth are proposed for this academic campaign.</p>
-      <div class="map" aria-label="Illustrative terminal map with three Hudson locations">
+      <div class="map" role="group" aria-label="Illustrative terminal map with four Hudson locations">
+        <section class="map-zone" aria-labelledby="before-security">
+          <h3 id="before-security">Before security</h3>
+          <div class="stop"><button class="map-pin" type="button" aria-pressed="false" data-location="arrivals" aria-controls="location">Arrival Lounge</button></div>
+        </section>
+        <section class="map-zone" aria-labelledby="after-security">
+          <h3 id="after-security">After security</h3>
+          <div class="map-stops">
         <div class="stop"><small>Concourse A</small><button class="map-pin" type="button" aria-pressed="false" data-location="a4" aria-controls="location">Gate A4</button></div>
         <div class="stop"><small>Central area</small><button class="map-pin" type="button" aria-pressed="true" data-location="hall" aria-controls="location">Retail Hall</button></div>
         <div class="stop"><small>Concourse B</small><button class="map-pin" type="button" aria-pressed="false" data-location="b31" aria-controls="location">Gate B31</button></div>
+          </div>
+        </section>
       </div>
       <p class="small">Schematic · Not to scale. Select a location for details.</p>
       <div class="locations" id="location" aria-live="polite" aria-atomic="true">
         <p><strong id="location-name">Hudson · Retail Hall</strong></p>
         <p class="small" id="location-description">Proposed sample pickup. The proposed photo booth would be nearby.</p>
       </div>
-      <noscript><p>Proposed pickup locations: Hudson at Gate A4, Retail Hall, and Gate B31.</p></noscript>
+      <noscript><p>Proposed pickup locations: Hudson at Arrival Lounge before security, and Gate A4, Retail Hall, and Gate B31 after security.</p></noscript>
       <div class="map-links">
+        <a id="location-search" href="https://www.google.com/maps/search/?api=1&amp;query=Hudson%20JFK%20Airport%20Terminal%204%20Retail%20Hall" target="_blank" rel="noopener">Search Hudson · Retail Hall in Google Maps ↗</a>
         <a href="https://maps.jfkairport.com/su/IGmwCb0r" target="_blank" rel="noopener">Official Terminal 4 map ↗</a>
-        <a href="https://www.jfkairport.com/dine-shop-relax/shops?isAfterSecurity=true&amp;structureName=Terminal+4" target="_blank" rel="noopener">JFK shop directory ↗</a>
+        <a href="https://www.jfkairport.com/dine-shop-relax/shops?structureName=Terminal+4" target="_blank" rel="noopener">JFK Terminal 4 shop directory ↗</a>
       </div>
     </div>
   </details>
@@ -125,6 +145,28 @@ footer{padding-bottom:24px;color:#654e41;font-size:.78rem;text-align:center}
 const code = document.querySelector('#code');
 const copy = document.querySelector('#copy');
 const status = document.querySelector('#copy-status');
+code.value = String(Math.floor(Math.random() * 1_000_000)).padStart(6, '0');
+
+const barcode = document.querySelector('#barcode');
+const canvas = barcode.querySelector('canvas');
+const bars = canvas.getContext('2d');
+if (bars) {
+  // Code 39 encodes each digit as nine alternating bars and spaces.
+  const patterns = [0x034, 0x121, 0x061, 0x160, 0x031, 0x130, 0x070, 0x025, 0x124, 0x064];
+  const startStop = 0x094;
+  const symbols = [startStop, ...Array.from(code.value, digit => patterns[Number(digit)]), startStop];
+  let x = 48;
+  bars.fillStyle = '#241610';
+  for (const pattern of symbols) {
+    for (let index = 0; index < 9; index++) {
+      const width = pattern & (1 << (8 - index)) ? 8 : 3;
+      if (index % 2 === 0) bars.fillRect(x, 6, width, 104);
+      x += width;
+    }
+    x += 3;
+  }
+  barcode.hidden = false;
+}
 copy.hidden = false;
 copy.addEventListener('click', async () => {
   try {
@@ -138,19 +180,25 @@ copy.addEventListener('click', async () => {
 });
 
 const locations = {
-  a4: ['Hudson · Gate A4', 'Proposed sample pickup in Concourse A.'],
-  hall: ['Hudson · Retail Hall', 'Proposed sample pickup. The proposed photo booth would be nearby.'],
-  b31: ['Hudson · Gate B31', 'Proposed sample pickup in Concourse B.']
+  arrivals: ['Arrival Lounge', 'Proposed sample pickup in the public arrivals area, outside security.'],
+  a4: ['Gate A4', 'Proposed sample pickup in Concourse A.'],
+  hall: ['Retail Hall', 'Proposed sample pickup. The proposed photo booth would be nearby.'],
+  b31: ['Gate B31', 'Proposed sample pickup in Concourse B.']
 };
 const pins = document.querySelectorAll('.map-pin');
 const locationName = document.querySelector('#location-name');
 const locationDescription = document.querySelector('#location-description');
+const locationSearch = document.querySelector('#location-search');
 pins.forEach(pin => {
   pin.addEventListener('click', () => {
-    const [name, description] = locations[pin.dataset.location];
+    const [area, description] = locations[pin.dataset.location];
+    const name = 'Hudson · ' + area;
+    const query = encodeURIComponent('Hudson JFK Airport Terminal 4 ' + area);
     pins.forEach(item => item.setAttribute('aria-pressed', String(item === pin)));
     locationName.textContent = name;
     locationDescription.textContent = description;
+    locationSearch.href = 'https://www.google.com/maps/search/?api=1&query=' + query;
+    locationSearch.textContent = 'Search ' + name + ' in Google Maps ↗';
   });
 });
 </script>
