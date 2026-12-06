@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffd32a">
+<title>Lay’s Flavor Passport · JFK Terminal 4</title>
+<meta name="description" content="An academic prototype for a proposed Lay’s photo booth and snack sampling campaign at JFK Terminal 4.">
+<style>
+:root{color-scheme:light;--ink:#321a13;--red:#b82028;--yellow:#ffd32a;--paper:#fffbee;--line:#e7dcc1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+a{color:var(--red)}
+:focus-visible{outline:3px solid #5126a6;outline-offset:3px}
+header{background:#fff9e5;border-bottom:1px solid var(--line)}
+.bar,main,footer{width:min(100% - 32px,1040px);margin-inline:auto}
+.bar{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:1.05rem;font-weight:850;letter-spacing:-.02em}
+.brand b{display:inline-block;margin-right:.4rem;background:var(--red);color:white;padding:.16rem .55rem;border-radius:45%;font-style:italic;transform:rotate(-6deg)}
+.badge,.eyebrow{font-size:.68rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.badge{border:1px solid #bea97c;border-radius:99px;padding:.25rem .5rem;white-space:nowrap}
+main{padding-block:16px 26px}
+.hero{position:relative;border-radius:26px;background:radial-gradient(ellipse at 75% 12%,#fff1a1 0,transparent 58%),var(--yellow);overflow:hidden;display:grid;justify-items:center;padding:24px 18px 20px;text-align:center;border:1px solid #efbc15}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{margin:0 0 .65rem;color:#70251a}
+h1{font:950 clamp(2.8rem,11vw,6.1rem)/.87 system-ui,sans-serif;letter-spacing:-.085em;margin:0;padding-right:.08em}
+h1 span{display:block;color:var(--red)}
+.tagline{font-weight:800;margin:.9rem 0 0}
+figure{margin:20px 0 0;position:relative;width:min(100%,420px)}
+figure img{display:block;width:100%;height:auto;border-radius:12px;transform:rotate(2deg);box-shadow:5px 10px 18px #6e330b55}
+figcaption{font-size:.65rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;margin-top:12px}
+.actions{margin:12px auto 0;display:grid;gap:9px}
+.action{width:100%;min-height:52px;display:flex;align-items:center;gap:.65rem;padding:.65rem .85rem;background:#fffdf7;color:var(--ink);border:1px solid var(--line);border-radius:13px;text-decoration:none;font-weight:760;cursor:pointer}
+.action:hover{border-color:var(--red)}
+.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.primary:hover{background:#961720}
+.symbol{display:grid;place-items:center;min-width:1.65rem;font-size:1.15rem}
+.end{margin-left:auto;transition:transform .15s}
+details[open] .end{transform:rotate(180deg)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.panel{background:#fffdf7;border:1px solid var(--line);border-top:0;border-radius:0 0 13px 13px;padding:15px;margin-top:-6px;padding-top:19px}
+h2{font-size:1.17rem;margin:0 0 .3rem;line-height:1.25}
+.panel p{margin:.35rem 0}
+.small{font-size:.82rem;color:#654e41}
+.code-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.65rem 0}
+.passcode{width:14ch;font:800 1.05rem ui-monospace,monospace;padding:.55rem;border:1px dashed #b47521;border-radius:6px;background:#fff1be;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.copy,.map-pin{border:1px solid #ac282b;border-radius:7px;padding:.45rem .65rem;color:#8e1721;background:#fff4da;font-weight:800}
+.map{position:relative;min-height:160px;background:repeating-linear-gradient(0deg,transparent 0 17px,#ddd6c35e 18px),#f6efd9;border:1px solid var(--line);border-radius:12px;margin:.8rem 0;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;text-align:center;padding:5px}
+.map:before{content:"";position:absolute;inset:calc(50% - 9px) 12% auto;height:18px;border-radius:99px;background:#e5c76f}
+.stop{isolation:isolate;min-width:0;display:grid;justify-items:center;gap:5px}
+.stop small{font-size:.7rem;font-weight:700}
+.map-pin{min-height:44px;padding:.35rem .47rem;font-size:.78rem;background:#fffdf4}
+.map-pin[aria-pressed="true"]{background:var(--red);color:white}
+.locations{border-left:3px solid var(--yellow);padding:.35rem .65rem;margin:.85rem 0}
+.locations p{margin:.15rem 0}
+.map-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-weight:750;font-size:.83rem}
+footer{padding-bottom:24px;color:#654e41;font-size:.78rem;text-align:center}
+@media(min-width:720px){
+ main{display:grid;grid-template-columns:1.13fr 1fr;align-items:start;gap:20px;padding-block:32px}
+ .hero{min-height:505px;justify-items:start;text-align:left;padding:33px 34px;align-content:start}
+ h1{font-size:clamp(3.4rem,7.9vw,6.1rem)}
+ figure{justify-self:center;margin:22px 0 0;text-align:center}
+ .actions{width:100%;margin:0}
+ .action{min-height:62px}
+ footer{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.end{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><b>Lay’s</b> Flavor Passport</div><span class="badge">Academic demo</span></div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="hero-copy">
+    <p class="eyebrow">JFK International Airport · Terminal 4</p>
+    <h1 id="title">Flavor <span>Passport</span></h1>
+    <p class="tagline">Your journey. Your flavor.</p>
+  </div>
+  <figure>
+    <img src="assets/flavor-passport-photo-traveler-sample.jpg" width="1536" height="1024" alt="A yellow New York boarding pass with four photos of friends sharing chips by the Statue of Liberty and a demo QR graphic.">
+    <figcaption>Sample boarding pass · New York Edition</figcaption>
+  </figure>
+</section>
+<section class="actions" aria-label="Photo booth actions">
+  <a class="action primary" href="assets/flavor-passport-photo-traveler-sample.jpg" download="flavor-passport-photo-traveler-sample.jpg"><span class="symbol" aria-hidden="true">↓</span> Download My Photos <span class="end small" style="color:white" aria-hidden="true">JPG</span></a>
+  <details>
+    <summary class="action"><span class="symbol" aria-hidden="true">✦</span> Claim My Free Lay’s <span class="end" aria-hidden="true">⌄</span></summary>
+    <div class="panel">
+      <h2>Your demo sample code</h2>
+      <p>In the proposed campaign, this code would unlock one sample bag.</p>
+      <div class="code-row"><input class="passcode" id="code" aria-label="Demo code" readonly value="DEMO-JFK-T4"><button type="button" class="copy" id="copy" hidden>Copy code</button></div>
+      <p class="small" role="status" id="copy-status"></p>
+      <p class="small"><strong>Demo only.</strong> This code cannot be redeemed at any store.</p>
+    </div>
+  </details>
+  <details>
+    <summary class="action"><span class="symbol" aria-hidden="true">◎</span> Find a Collection Point <span class="end" aria-hidden="true">⌄</span></summary>
+    <div class="panel">
+      <h2>JFK Terminal 4 · After security</h2>
+      <p class="small">Hudson stores are real. Sample pickup and the photo booth are proposed for this academic campaign.</p>
+      <div class="map" aria-label="Illustrative terminal map with three Hudson locations">
+        <div class="stop"><small>Concourse A</small><button class="map-pin" type="button" aria-pressed="false" data-location="a4" aria-controls="location">Gate A4</button></div>
+        <div class="stop"><small>Central area</small><button class="map-pin" type="button" aria-pressed="true" data-location="hall" aria-controls="location">Retail Hall</button></div>
+        <div class="stop"><small>Concourse B</small><button class="map-pin" type="button" aria-pressed="false" data-location="b31" aria-controls="location">Gate B31</button></div>
+      </div>
+      <p class="small">Schematic · Not to scale. Select a location for details.</p>
+      <div class="locations" id="location" aria-live="polite" aria-atomic="true">
+        <p><strong id="location-name">Hudson · Retail Hall</strong></p>
+        <p class="small" id="location-description">Proposed sample pickup. The proposed photo booth would be nearby.</p>
+      </div>
+      <noscript><p>Proposed pickup locations: Hudson at Gate A4, Retail Hall, and Gate B31.</p></noscript>
+      <div class="map-links">
+        <a href="https://maps.jfkairport.com/su/IGmwCb0r" target="_blank" rel="noopener">Official Terminal 4 map ↗</a>
+        <a href="https://www.jfkairport.com/dine-shop-relax/shops?isAfterSecurity=true&amp;structureName=Terminal+4" target="_blank" rel="noopener">JFK shop directory ↗</a>
+      </div>
+    </div>
+  </details>
+  <a class="action" href="https://www.lays.com/where-to-buy" target="_blank" rel="noopener"><span class="symbol" aria-hidden="true">◇</span> Explore &amp; Shop Lay’s <span class="end" aria-hidden="true">↗</span></a>
+</section>
+</main>
+<footer>Independent academic prototype. No affiliation with Lay’s, Hudson, or JFK Airport.</footer>
+<script>
+const code = document.querySelector('#code');
+const copy = document.querySelector('#copy');
+const status = document.querySelector('#copy-status');
+copy.hidden = false;
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(code.value);
+    status.textContent = 'Demo code copied.';
+  } catch {
+    code.focus();
+    code.select();
+    status.textContent = 'Select and copy the code manually.';
+  }
+});
+
+const locations = {
+  a4: ['Hudson · Gate A4', 'Proposed sample pickup in Concourse A.'],
+  hall: ['Hudson · Retail Hall', 'Proposed sample pickup. The proposed photo booth would be nearby.'],
+  b31: ['Hudson · Gate B31', 'Proposed sample pickup in Concourse B.']
+};
+const pins = document.querySelectorAll('.map-pin');
+const locationName = document.querySelector('#location-name');
+const locationDescription = document.querySelector('#location-description');
+pins.forEach(pin => {
+  pin.addEventListener('click', () => {
+    const [name, description] = locations[pin.dataset.location];
+    pins.forEach(item => item.setAttribute('aria-pressed', String(item === pin)));
+    locationName.textContent = name;
+    locationDescription.textContent = description;
+  });
+});
+</script>
+</body>
+</html>
